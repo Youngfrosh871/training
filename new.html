@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Techniques</title>
+    <style>
+        /* CSS VARIABLES (Custom Properties) - Reusable values! */
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --dark: #2d3748;
+            --light: #f7fafc;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 36px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .card {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* PSEUDO-ELEMENTS ::before and ::after */
+        .badge {
+            position: relative;
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin: 10px;
+            font-weight: 600;
+        }
+
+        /* Add decorative elements WITHOUT extra HTML! */
+        .badge::before {
+            content: "✨";
+            position: absolute;
+            left: -25px;
+            font-size: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .badge::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* PSEUDO-CLASS :nth-child() - Style specific items */
+        .list-demo {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-demo li {
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: var(--transition-speed);
+        }
+
+        /* Every odd item gets one color */
+        .list-demo li:nth-child(odd) {
+            background: #f0f4ff;
+        }
+
+        /* Every even item gets another */
+        .list-demo li:nth-child(even) {
+            background: #fff5f7;
+        }
+
+        /* First item special */
+        .list-demo li:first-child {
+            font-weight: bold;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Last item special */
+        .list-demo li:last-child {
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* Every 3rd item */
+        .list-demo li:nth-child(3n) {
+            background: linear-gradient(90deg, #f0f4ff, #fff5f7);
+        }
+
+        .list-demo li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ADVANCED SELECTORS */
+        /* Direct child selector > */
+        .parent > .direct-child {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Adjacent sibling + */
+        .label + .input-field {
+            margin-top: 5px;
+        }
+
+        /* Attribute selectors */
+        input[type="text"] {
+            border: 2px solid #e2e8f0;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            transition: var(--transition-speed);
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Starts with attribute */
+        a[href^="https"]::before {
+            content: "🔒 ";
+        }
+
+        /* Ends with attribute */
+        a[href$=".pdf"]::after {
+            content: " 📄";
+        }
+
+        /* CLIPPING AND MASKING */
+        .clip-demo {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin: var(--spacing-md) 0;
+        }
+
+        .clip-box {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .clip-circle {
+            clip-path: circle(50%);
+        }
+
+        .clip-polygon {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        .clip-triangle {
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .clip-hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        /* CUSTOM CHECKBOX with ::before */
+        .custom-checkbox {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .custom-checkbox input {
+            display: none;
+        }
+
+        .checkmark {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            margin-right: 10px;
+            position: relative;
+            transition: var(--transition-speed);
+        }
+
+        .custom-checkbox input:checked + .checkmark {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .custom-checkbox input:checked + .checkmark::after {
+            content: "✓";
+            position: absolute;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* BLEND MODES - Mix colors in interesting ways */
+        .blend-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .blend-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, var(--accent-color), transparent);
+            mix-blend-mode: overlay;
+        }
+
+        .blend-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            padding: var(--spacing-lg);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* COUNTER - Auto numbering without JavaScript! */
+        .counter-list {
+            list-style: none;
+            counter-reset: item-counter;
+            padding: 0;
+        }
+
+        .counter-list li {
+            counter-increment: item-counter;
+            padding: 12px 12px 12px 50px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .counter-list li::before {
+            content: counter(item-counter);
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* FILTER EFFECTS */
+        .filter-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        .filter-box {
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            transition: var(--transition-speed);
+        }
+
+        .filter-blur:hover { filter: blur(2px); }
+        .filter-brightness:hover { filter: brightness(1.5); }
+        .filter-contrast:hover { filter: contrast(2); }
+        .filter-grayscale:hover { filter: grayscale(100%); }
+        .filter-hue:hover { filter: hue-rotate(180deg); }
+        .filter-saturate:hover { filter: saturate(3); }
+
+        /* ADVANCED GRID */
+        .advanced-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 100px);
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        .grid-item {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Span multiple columns/rows */
+        .grid-item-1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+        .grid-item-2 { grid-column: 3 / 5; }
+        .grid-item-3 { grid-column: 3; }
+        .grid-item-4 { grid-column: 4; }
+        .grid-item-5 { grid-column: 1; grid-row: 3; }
+        .grid-item-6 { grid-column: 2 / 5; grid-row: 3; }
+
+        /* :not() selector */
+        .button-group button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #e2e8f0;
+            cursor: pointer;
+            transition: var(--transition-speed);
+        }
+
+        /* Style all buttons EXCEPT the .special one */
+        .button-group button:not(.special):hover {
+            background: #cbd5e0;
+        }
+
+        .button-group button.special {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .button-group button.special:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        /* CODE DISPLAY */
+        .code-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-top: var(--spacing-md);
+            line-height: 1.6;
+        }
+
+        .code-comment { color: #6a9955; }
+        .code-selector { color: #d7ba7d; }
+        .code-property { color: #9cdcfe; }
+        .code-value { color: #ce9178; }
+        .code-pseudo { color: #c586c0; }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .advanced-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .grid-item-1,
+            .grid-item-2,
+            .grid-item-3,
+            .grid-item-4,
+            .grid-item-5,
+            .grid-item-6 {
+                grid-column: 1;
+                grid-row: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Advanced CSS Techniques</h1>
+        <p class="subtitle">Master these and you'll write CSS like a pro!</p>
+
+        <div class="grid">
+            <!-- CSS VARIABLES -->
+            <div class="card">
+                <h2 class="card-title">🎨 CSS Variables (Custom Properties)</h2>
+                <p style="margin-bottom: 15px;">Define once, use everywhere! Change one value to update your entire site.</p>
+                <div style="background: var(--primary-color); color: white; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+                    Using var(--primary-color)
+                </div>
+                <div style="background: var(--secondary-color); color: white; padding: 15px; border-radius: 8px;">
+                    Using var(--secondary-color)
+                </div>
+                <div class="code-box">
+<span class="code-comment">/* Define variables */</span>
+<span class="code-selector">:root</span> {
+  <span class="code-property">--primary-color</span>: <span class="code-value">#667eea</span>;
+  <span class="code-property">--spacing-md</span>: <span class="code-value">16px</span>;
+}
+
+<span class="code-comment">/* Use them anywhere */</span>
+<span class="code-selector">.button</span> {
+  <span class="code-property">background</span>: <span class="code-value">var(--primary-color)</span>;
+  <span class="code-property">padding</span>: <span class="code-value">var(--spacing-md)</span>;
+}
+                </div>
+            </div>
+
+            <!-- PSEUDO-ELEMENTS -->
+            <div class="card">
+                <h2 class="card-title">✨ ::before & ::after</h2>
+                <p style="margin-bottom: 15px;">Add content without extra HTML!</p>
+                <span class="badge">Awesome Badge</span>
+                <div class="code-box">
+<span class="code-selector">.badge</span><span class="code-pseudo">::before</span> {
+  <span class="code-property">content</span>: <span class="code-value">"✨"</span>;
+  <span class="code-property">position</span>: <span class="code-value">absolute</span>;
+  <span class="code-property">left</span>: <span class="code-value">-25px</span>;
+}
+
+<span class="code-selector">.badge</span><span class="code-pseudo">::after</span> {
+  <span class="code-property">content</span>: <span class="code-value">""</span>;
+  <span class="code-comment">/* Creates decorative line */</span>
+  <span class="code-property">width</span>: <span class="code-value">80%</span>;
+  <span class="code-property">height</span>: <span class="code-value">3px</span>;
+}
+                </div>
+            </div>
+
+            <!-- NTH-CHILD -->
+            <div class="card">
+                <h2 class="card-title">🎯 :nth-child() Selector</h2>
+                <p style="margin-bottom: 15px;">Style specific items without extra classes (hover them!)</p>
+                <ul class="list-demo">
+                    <li>First item (special style)</li>
+                    <li>Second item (even)</li>
+                    <li>Third item (every 3rd)</li>
+                    <li>Fourth item (even)</li>
+                    <li>Fifth item (odd)</li>
+                    <li>Last item (special style)</li>
+                </ul>
+                <div class="code-box">
+<span class="code-selector">li</span><span class="code-pseudo">:nth-child(odd)</span> { <span class="code-property">background</span>: <span class="code-value">#f0f4ff</span>; }
+<span class="code-selector">li</span><span class="code-pseudo">:nth-child(even)</span> { <span class="code-property">background</span>: <span class="code-value">#fff5f7</span>; }
+<span class="code-selector">li</span><span class="code-pseudo">:nth-child(3n)</span> { <span class="code-comment">/* Every 3rd */</span> }
+<span class="code-selector">li</span><span class="code-pseudo">:first-child</span> { <span class="code-comment">/* First item */</span> }
+<span class="code-selector">li</span><span class="code-pseudo">:last-child</span> { <span class="code-comment">/* Last item */</span> }
+                </div>
+            </div>
+
+            <!-- CLIP-PATH -->
+            <div class="card">
+                <h2 class="card-title">✂ clip-path Shapes</h2>
+                <p style="margin-bottom: 15px;">Create custom shapes without images!</p>
+                <div class="clip-demo">
+                    <div class="clip-box clip-circle">Circle</div>
+                    <div class="clip-box clip-polygon">Diamond</div>
+                    <div class="clip-box clip-triangle">Triangle</div>
+                    <div class="clip-box clip-hexagon">Hexagon</div>
+                </div>
+                <div class="code-box">
+<span class="code-property">clip-path</span>: <span class="code-value">circle(50%)</span>;
+<span class="code-property">clip-path</span>: <span class="code-value">polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)</span>;
+<span class="code-property">clip-path</span>: <span class="code-value">polygon(50% 0%, 0% 100%, 100% 100%)</span>;
+                </div>
+            </div>
+
+            <!-- CUSTOM CHECKBOX -->
+            <div class="card">
+                <h2 class="card-title">☑ Custom Checkbox</h2>
+                <p style="margin-bottom: 15px;">Style checkboxes without JavaScript!</p>
+                <label class="custom-checkbox">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    <span>Option 1 (checked)</span>
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    <span>Option 2</span>
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    <span>Option 3</span>
+                </label>
+                <div class="code-box">
+<span class="code-selector">input</span> { <span class="code-property">display</span>: <span class="code-value">none</span>; }
+
+<span class="code-selector">input</span><span class="code-pseudo">:checked</span> + <span class="code-selector">.checkmark</span><span class="code-pseudo">::after</span> {
+  <span class="code-property">content</span>: <span class="code-value">"✓"</span>;
+  <span class="code-comment">/* Show checkmark */</span>
+}
+                </div>
+            </div>
+
+            <!-- BLEND MODES -->
+            <div class="card">
+                <h2 class="card-title">🎨 Mix Blend Modes</h2>
+                <p style="margin-bottom: 15px;">Blend colors like in Photoshop!</p>
+                <div class="blend-container">
+                    <div class="blend-overlay"></div>
+                    <div class="blend-content">Blended Colors</div>
+                </div>
+                <div class="code-box">
+<span class="code-selector">.overlay</span> {
+  <span class="code-property">mix-blend-mode</span>: <span class="code-value">overlay</span>;
+}
+<span class="code-comment">/* Other modes: multiply, screen, 
+   darken, lighten, color-dodge, etc. */</span>
+                </div>
+            </div>
+
+            <!-- CSS COUNTERS -->
+            <div class="card">
+                <h2 class="card-title">🔢 CSS Counters</h2>
+                <p style="margin-bottom: 15px;">Auto-numbering without JavaScript!</p>
+                <ol class="counter-list">
+                    <li>First step</li>
+                    <li>Second step</li>
+                    <li>Third step</li>
+                    <li>Fourth step</li>
+                </ol>
+                <div class="code-box">
+<span class="code-selector">.list</span> {
+  <span class="code-property">counter-reset</span>: <span class="code-value">item-counter</span>;
+}
+
+<span class="code-selector">.list li</span> {
+  <span class="code-property">counter-increment</span>: <span class="code-value">item-counter</span>;
+}
+
+<span class="code-selector">.list li</span><span class="code-pseudo">::before</span> {
+  <span class="code-property">content</span>: <span class="code-value">counter(item-counter)</span>;
+}
+                </div>
+            </div>
+
+            <!-- FILTER EFFECTS -->
+            <div class="card">
+                <h2 class="card-title">🎭 Filter Effects</h2>
+                <p style="margin-bottom: 15px;">Hover over each box to see the effect!</p>
+                <div class="filter-demo">
+                    <div class="filter-box filter-blur">Blur</div>
+                    <div class="filter-box filter-brightness">Bright</div>
+                    <div class="filter-box filter-contrast">Contrast</div>
+                    <div class="filter-box filter-grayscale">Gray</div>
+                    <div class="filter-box filter-hue">Hue</div>
+                    <div class="filter-box filter-saturate">Saturate</div>
+                </d
